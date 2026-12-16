@@ -13,7 +13,7 @@
 
     <!-- VULN-003: Outdated Newtonsoft.Json 12.0.3 — known high-severity advisory.
          Detected by Dependabot / Trivy. Fix: upgrade to a current version. -->
-    <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 
     <!-- VULN-004: Outdated System.IdentityModel.Tokens.Jwt 6.8.0.
          Detected by Dependabot / Trivy. Fix: upgrade to a current version. -->
