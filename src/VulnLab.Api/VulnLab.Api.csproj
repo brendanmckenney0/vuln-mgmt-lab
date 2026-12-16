@@ -17,7 +17,7 @@
 
     <!-- VULN-004: Outdated System.IdentityModel.Tokens.Jwt 6.8.0.
          Detected by Dependabot / Trivy. Fix: upgrade to a current version. -->
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.8.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
   </ItemGroup>
 
 </Project>
