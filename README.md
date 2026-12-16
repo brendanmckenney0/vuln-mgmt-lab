@@ -37,7 +37,7 @@ Then follow `docs/START-HERE.md` — it is the weekend runbook, step by step.
 
 ## Seeded findings
 
-8 known issues are planted and mapped to expected scanner / CWE results in
+10 known issues are planted and mapped to expected scanner / CWE results in
 `docs/seeded-vulnerabilities.md`. The point is not finding them (you have the map),
 the point is running the *process* around them like a real program: triage notes,
 tickets, SLAs, fixes, and rescan proof.
@@ -69,7 +69,7 @@ scripts/run-local-scans.sh   Semgrep + Trivy + ZAP via Docker, no installs
 .github/workflows/security-scans.yml  CI: CodeQL, Semgrep, Trivy on push/PR
 .github/dependabot.yml  SCA: NuGet + Docker + Actions updates
 .github/ISSUE_TEMPLATE/vulnerability-finding.md  Ticket template w/ SLA table
-Dockerfile              Intentionally EOL base image for container findings
+Dockerfile              Intentionally outdated runtime patch for container findings
 SECURITY.md             Scope and lab-safety rules
 ```
 

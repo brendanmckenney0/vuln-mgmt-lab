@@ -12,7 +12,7 @@ Every flaw is marked in code with its `VULN-00x` id.
 | VULN-005 | Hardcoded API key / credential in source | `Program.cs` — `AdminKey` constant | CWE-798 | Semgrep, CodeQL | Move to environment variable / user secrets, rotate the lab value |
 | VULN-006 | Broken access control: admin endpoint checks a guessable static header only, no auth | `Program.cs` — `GET /api/admin/export` | CWE-862 / CWE-287 | Manual review, ZAP (with context) | Require real authentication + authorization (even a JWT in the lab) |
 | VULN-007 | Missing security headers (no HSTS, X-Content-Type-Options, frame, or CSP headers) | App pipeline (absence) | CWE-693 | ZAP | Add a headers middleware with sensible defaults |
-| VULN-008 | End-of-life container base image (.NET 6) with known OS/package CVEs | `Dockerfile` | CWE-1104 | Trivy (image) | Move to a supported .NET 8 base image, rebuild, rescan |
+| VULN-008 | Outdated container runtime patch level (ASP.NET Core 8.0.0) with known OS/package CVEs | `Dockerfile` | CWE-1104 | Trivy (image) | Move to a current supported runtime image, rebuild, rescan |
 | VULN-009 | Verbose error / stack trace returned to client | `Program.cs` — exception handler returns `ex.Message` + stack | CWE-209 | ZAP, manual | Generic error response to client, full detail only in server logs |
 | VULN-010 | Weak password storage demo: plaintext comparison, no hashing | `Program.cs` — `POST /api/login` (lab users) | CWE-256 | Semgrep, manual | Hash with a proper KDF (e.g. ASP.NET Core Identity password hasher / PBKDF2) |
 

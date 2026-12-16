@@ -4,6 +4,12 @@ name: Security Scans
 # Findings land in: GitHub code scanning (CodeQL, Semgrep SARIF),
 # the job summary / artifacts (Trivy), and Dependabot (separate config).
 # A ticket is only closed when a rerun of this workflow is clean for it.
+#
+# Private-repo note: SARIF upload to code scanning requires a public repo
+# (or GitHub Advanced Security). This lab starts private, so the upload
+# steps are non-blocking and the SARIF files are also saved as run
+# artifacts. Once the repo flips public, uploads start landing in the
+# Security tab with no workflow change.
 
 on:
   push:
@@ -30,6 +36,9 @@ jobs:
           queries: security-extended
       - uses: github/codeql-action/autobuild@v3
       - uses: github/codeql-action/analyze@v3
+        # Non-blocking while the repo is private (no code scanning upload);
+        # remove this line once public if you want upload failures to fail CI.
+        continue-on-error: true
 
   semgrep:
     name: Semgrep (SAST)
@@ -44,6 +53,14 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: semgrep.sarif
+        if: always()
+        continue-on-error: true
+      - name: Save SARIF as artifact (private-repo fallback)
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-sarif
+          path: semgrep.sarif
+          if-no-files-found: ignore
         if: always()
 
   trivy:
@@ -62,6 +79,14 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy-fs.sarif
+        if: always()
+        continue-on-error: true
+      - name: Save Trivy SARIF as artifact (private-repo fallback)
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-fs-sarif
+          path: trivy-fs.sarif
+          if-no-files-found: ignore
         if: always()
       - name: Build lab image
         run: docker build -t vulnlab:ci .
