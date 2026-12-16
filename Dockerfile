@@ -5,7 +5,7 @@
 # earlier draft used .NET 6 images, which cannot build or run a net8.0 app.)
 # Fix: move the runtime stage to a current supported image, rebuild, rescan.
 # Do not deploy this image anywhere public — lab only.
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY src/VulnLab.Api/ ./VulnLab.Api/
 WORKDIR /src/VulnLab.Api
