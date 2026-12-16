@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Semgrep scan
-        run: semgrep scan --config p/default --config p/csharp --sarif --output semgrep.sarif || true
+        run: semgrep scan --config p/default --config p/csharp --config rules/semgrep-local.yml --sarif --output semgrep.sarif || true
       - name: Upload SARIF
         uses: github/codeql-action/upload-sarif@v3
         with:

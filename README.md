@@ -46,13 +46,21 @@ tickets, SLAs, fixes, and rescan proof.
 
 | Metric | Before fixes | After fixes |
 |---|---|---|
-| Critical findings | TBD | TBD |
-| High findings | TBD | TBD |
-| Medium findings | TBD | TBD |
-| False positives triaged out (with reasons) | TBD | — |
+| Critical findings | 1 | TBD |
+| High findings | 5 | TBD |
+| Medium findings | 3 (2 confirmed, 1 scan pending) | TBD |
+| False positives triaged out (with reasons) | 0 (plus 1 unseeded real finding) | — |
 | Mean time to detect (MTTD) | TBD | — |
 | Mean time to remediate (MTTR) | — | TBD |
 | Closed inside SLA | — | TBD % |
+
+Baseline verified 2026-12-16: the app builds clean on the .NET 8 SDK
+(0 errors; NuGet audit flags the outdated packages during build), and
+the seeded flaws were exercised live — the SQL injection returned all
+residents, the XSS reflected unencoded, and the hardcoded admin key
+opened the export endpoint. Stock Semgrep rulesets found zero findings
+against this code; the custom rules in `rules/semgrep-local.yml` catch
+the code-level flaws. Evidence in `docs/triage-notes.md`.
 
 Full log: `docs/remediation-log.md` · Metrics definitions: `docs/metrics.md`
 

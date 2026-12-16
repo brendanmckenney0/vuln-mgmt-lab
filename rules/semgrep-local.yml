@@ -1,0 +1,54 @@
+# Local Semgrep rules for VulnLab.
+#
+# Why this file exists: on 2026-12-16 the stock free rulesets
+# (p/default, p/csharp, p/security-audit) reported ZERO findings against
+# this codebase, missing the seeded SQL injection and hardcoded key.
+# Real programs write custom rules for their own patterns. These three
+# rules close that gap for this codebase; the miss itself is documented
+# in docs/triage-notes.md.
+
+rules:
+  - id: vulnlab-sql-string-concat
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      SQL command text built by string concatenation. User input in the
+      concatenated value can break out of the query (SQL injection,
+      CWE-89). Use a parameterized query instead.
+    patterns:
+      - pattern-either:
+          - pattern: $CMD.CommandText = $A + $B
+          - pattern: $CMD.CommandText = "..." + $B
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      category: security
+
+  - id: vulnlab-hardcoded-secret
+    languages: [csharp]
+    severity: WARNING
+    message: >-
+      Hardcoded credential-like constant in source (CWE-798). Move secrets
+      to environment variables or a secrets manager and rotate this value.
+    patterns:
+      - pattern: const string $NAME = "...";
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(key|secret|password|token).*
+    metadata:
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+      category: security
+
+  - id: vulnlab-plaintext-password-compare
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Password compared directly against a stored value, which implies
+      plaintext password storage (CWE-256). Store a salted KDF hash and
+      verify against the hash.
+    patterns:
+      - pattern-either:
+          - pattern: $STORED == $REQ.Password
+          - pattern: $STORED == login.Password
+    metadata:
+      cwe: "CWE-256: Plaintext Storage of a Password"
+      category: security

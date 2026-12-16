@@ -16,6 +16,12 @@ echo "== Semgrep (SAST) =="
 docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep \
   semgrep scan --config p/default --config p/csharp \
   --text --output /src/scan-results/semgrep.txt src/ || true
+# Local custom rules: the stock rulesets above missed this codebase's
+# seeded SQL injection and hardcoded key on 2026-12-16 (see
+# docs/triage-notes.md). rules/semgrep-local.yml closes that gap.
+docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep \
+  semgrep scan --config rules/semgrep-local.yml \
+  --text --output /src/scan-results/semgrep-local.txt src/ || true
 docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep \
   semgrep scan --config p/default --config p/csharp \
   --sarif --output /src/scan-results/semgrep.sarif src/ || true

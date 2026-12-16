@@ -5,14 +5,27 @@ Goal for Weekend 2: fix, rescan, close tickets on proof, publish metrics.
 
 Do not fix anything in Weekend 1. A real program records the baseline first.
 
+## Status note (2026-12-16)
+
+The baseline is already verified: Muse built the app (clean, 0 errors),
+ran it, exercised the seeded flaws with curl, and ran Trivy + Semgrep in
+the sandbox. Results are recorded in `docs/triage-notes.md` and
+`docs/remediation-log.md` (11 findings: 1 Critical, 5 High, 3 Medium,
+2 Low — all Open, SLA clock started 2026-12-16, Critical due 2026-12-23).
+Still outstanding for your Mac, because the sandbox has no Docker:
+the **ZAP scan**, the **Trivy image scan** (VULN-008), and the GitHub
+issues for each finding (the log's Ticket column). Do those first, then
+Weekend 2 fixes.
+
 ## Before you start (Mac)
 
 - [ ] Install .NET 8 SDK: `brew install dotnet@8` (or the Microsoft installer)
 - [ ] Install Docker Desktop, start it
 - [ ] `gh repo create` a **private** repo first while you learn; flip to public
       only after the fixes are in and the README results table is filled in
-- [ ] Confirm the API runs: `dotnet run --project src/VulnLab.Api`
-      and `curl http://localhost:5080/health`
+- [x] Confirm the API runs: `dotnet run --project src/VulnLab.Api`
+      and `curl http://localhost:5080/health` — verified 2026-12-16,
+      but re-run it yourself once so your machine is proven too
 
 ## Weekend 1 — Scan and triage
 
