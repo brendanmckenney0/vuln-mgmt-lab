@@ -56,7 +56,7 @@ jobs:
         if: always()
         continue-on-error: true
       - name: Save SARIF as artifact (private-repo fallback)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: semgrep-sarif
           path: semgrep.sarif
@@ -82,7 +82,7 @@ jobs:
         if: always()
         continue-on-error: true
       - name: Save Trivy SARIF as artifact (private-repo fallback)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-fs-sarif
           path: trivy-fs.sarif
