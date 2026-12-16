@@ -29,7 +29,7 @@ jobs:
     name: CodeQL (SAST)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v3
         with:
           languages: csharp
@@ -46,7 +46,7 @@ jobs:
     container:
       image: semgrep/semgrep
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Semgrep scan
         run: semgrep scan --config p/default --config p/csharp --config rules/semgrep-local.yml --sarif --output semgrep.sarif || true
       - name: Upload SARIF
@@ -67,7 +67,7 @@ jobs:
     name: Trivy (SCA + container)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trivy filesystem scan (dependencies, secrets, misconfig)
         uses: aquasecurity/trivy-action@0.24.0
         with:
