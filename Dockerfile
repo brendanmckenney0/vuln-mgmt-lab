@@ -11,7 +11,7 @@ COPY src/VulnLab.Api/ ./VulnLab.Api/
 WORKDIR /src/VulnLab.Api
 RUN dotnet publish -c Release -o /app/publish
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS final
 WORKDIR /app
 COPY --from=build /app/publish .
 EXPOSE 8080
