@@ -1,0 +1,6 @@
+bin/
+obj/
+scan-results/
+*.user
+.vs/
+appsettings.*.local.json

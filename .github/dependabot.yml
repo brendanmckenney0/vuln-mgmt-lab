@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # SCA for the .NET dependencies (this is what catches VULN-003 / VULN-004)
+  - package-ecosystem: "nuget"
+    directory: "/src/VulnLab.Api"
+    schedule:
+      interval: "weekly"
+    labels: ["security", "dependencies"]
+
+  # SCA for the Docker base images (VULN-008 lives here)
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["security", "dependencies"]
+
+  # Keep the scanning pipeline itself patched
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["security", "dependencies"]

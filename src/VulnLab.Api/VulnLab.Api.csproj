@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>VulnLab.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lab database access (raw ADO.NET so the seeded SQL injection is visible) -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.0" />
+
+    <!-- VULN-003: Outdated Newtonsoft.Json 12.0.3 — known high-severity advisory.
+         Detected by Dependabot / Trivy. Fix: upgrade to a current version. -->
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
+
+    <!-- VULN-004: Outdated System.IdentityModel.Tokens.Jwt 6.8.0.
+         Detected by Dependabot / Trivy. Fix: upgrade to a current version. -->
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.8.0" />
+  </ItemGroup>
+
+</Project>
