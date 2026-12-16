@@ -35,16 +35,23 @@ await using (var setup = keepAlive.CreateCommand())
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok", lab = "vulnlab" }));
 
-// --- VULN-001: SQL injection (CWE-89) ---------------------------------------
-// User input is concatenated directly into the SQL string.
-// Try: /api/residents/search?name=' OR '1'='1
-// Fix: parameterize — WHERE name LIKE $name, with a SqliteParameter.
+// --- FIXED VULN-001: SQL injection (CWE-89) ---------------------------------
+// User input is bound as a parameter, never concatenated into SQL.
+// LIKE wildcards in the input are escaped so % and _ match literally.
+// Regression check: /api/residents/search?name=' OR '1'='1 returns no rows,
+// while ?name=Ada still returns Ada Alvarez.
 app.MapGet("/api/residents/search", async (string? name) =>
 {
     await using var conn = new SqliteConnection(connectionString);
     await conn.OpenAsync();
     await using var cmd = conn.CreateCommand();
-    cmd.CommandText = "SELECT id, name, unit FROM residents WHERE name LIKE '%" + name + "%'";
+    cmd.CommandText =
+        "SELECT id, name, unit FROM residents WHERE name LIKE $name ESCAPE '\\'";
+    var escaped = (name ?? "")
+        .Replace("\\", "\\\\")
+        .Replace("%", "\\%")
+        .Replace("_", "\\_");
+    cmd.Parameters.AddWithValue("$name", "%" + escaped + "%");
     var results = new List<object>();
     try
     {
